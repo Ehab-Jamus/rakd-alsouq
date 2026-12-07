@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#3b2a5c">
+<title>ركض السوق</title>
+<meta name="claude:search" content="لعبة جري لا نهائي ثلاثية الأبعاد في سوق صحراوي وقت الغروب: ولد على سكيت بورد طائر يهرب من روبوت حارس ويجمع تمرات ذهبية. تتحكم بالسحب أو بأسهم الكيبورد لتغيير المسار والنط والزحلقة، وفيه قوى خاصة. An original endless runner game with low-poly 3D graphics, Arabic interface.">
+
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="c"></canvas>
+
+<div id="hud" class="hidden">
+  <div class="hud-top">
+    <div class="pill"><span class="lbl">النقاط</span><span id="score">0</span></div>
+    <div class="pill"><span class="date-ico"></span><span id="dates">0</span></div>
+  </div>
+  <div id="powers"></div>
+  <div id="toast"></div>
+</div>
+
+<div class="corner-btns">
+  <button class="icon-btn" id="muteBtn" aria-label="كتم الصوت">🔊</button>
+  <button class="icon-btn hidden" id="pauseBtn" aria-label="إيقاف مؤقت">⏸</button>
+</div>
+
+<div id="startScreen" class="screen">
+  <div class="card">
+    <div class="lantern-row"><span></span><span></span><span></span></div>
+    <h1>ركض السوق</h1>
+    <p class="sub">اهرب من حارس السوق الآلي، واجمع التمرات الذهبية!</p>
+    <div class="best">أعلى نتيجة: <b id="bestStart">0</b></div>
+    <button class="big-btn" id="startBtn">ابدأ الركض</button>
+    <div class="help">
+      <div>👆 اسحب فوق: نط</div>
+      <div>👇 اسحب تحت: زحلقة</div>
+      <div>👈👉 اسحب يمين ويسار: غيّر المسار</div>
+      <div class="pc">على الكمبيوتر: الأسهم أو WASD، والمسافة للنط</div>
+    </div>
+    <div class="powers-help">
+      <div><b class="c-cloak">عباءة الريح</b> تطيّرك فوق العوائق</div>
+      <div><b class="c-magnet">مغناطيس الهيل</b> يسحب التمرات القريبة</div>
+      <div><b class="c-shield">درع الرمل</b> يحميك من ضربة وحدة</div>
+    </div>
+  </div>
+</div>
+
+<div id="pauseScreen" class="screen hidden">
+  <div class="card">
+    <h2>استراحة</h2>
+    <button class="big-btn" id="resumeBtn">كمّل الركض</button>
+    <button class="ghost-btn" id="pauseHomeBtn">الشاشة الرئيسية</button>
+  </div>
+</div>
+
+<div id="overScreen" class="screen hidden">
+  <div class="card">
+    <h2>مسكك الحارس!</h2>
+    <div id="newRecord" class="record hidden">🏆 رقم قياسي جديد!</div>
+    <div class="stats">
+      <div><span>النقاط</span><b id="finalScore">0</b></div>
+      <div><span>التمرات</span><b id="finalDates">0</b></div>
+      <div><span>أعلى نتيجة</span><b id="bestOver">0</b></div>
+    </div>
+    <button class="big-btn" id="againBtn">العب مرة ثانية</button>
+    <button class="ghost-btn" id="homeBtn">الشاشة الرئيسية</button>
+  </div>
+</div>
+
+<div id="errorBox" class="hidden"></div>
+
+<script src="lib/three.min.js"></script>
+<script src="logic.js"></script>
+<script src="game.js"></script>
+</body>
+</html>
